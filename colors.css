@@ -1,0 +1,57 @@
+/* =========================================================
+   COLORS.CSS — Brand palette for MobileFix Pro
+   Derived from the brand logo: gunmetal gear, steel wrench,
+   deep royal blue shield, ice-blue chrome text.
+   ========================================================= */
+:root{
+  /* Core brand */
+  --navy-950:#05070d;
+  --navy-900:#0a0e1a;
+  --navy-800:#0f1830;
+  --navy-700:#152144;
+  --steel-600:#2b3a55;
+  --steel-500:#44597c;
+
+  --blue-700:#0f3d8c;
+  --blue-600:#1652c9;
+  --blue-500:#2f7bf6;
+  --blue-400:#5aa3ff;
+  --ice-300:#a9d4ff;
+  --ice-100:#e7f2ff;
+
+  --chrome-100:#f4f6f9;
+  --chrome-300:#c8d0dc;
+  --chrome-500:#8b96a8;
+  --chrome-700:#4d5a6e;
+
+  --accent-gold:#ffb524;
+  --accent-green:#28d17c;
+  --accent-red:#ff4d5e;
+
+  /* Semantic */
+  --bg-body: var(--navy-950);
+  --bg-surface: var(--navy-900);
+  --bg-surface-2: var(--navy-800);
+  --bg-card: linear-gradient(160deg, var(--navy-800), var(--navy-700));
+  --border-soft: rgba(138,166,214,0.18);
+  --border-strong: rgba(90,163,255,0.45);
+
+  --text-primary: var(--chrome-100);
+  --text-secondary: var(--chrome-300);
+  --text-muted: var(--chrome-500);
+
+  --brand-gradient: linear-gradient(120deg, var(--blue-700) 0%, var(--blue-500) 45%, var(--ice-300) 100%);
+  --brand-gradient-text: linear-gradient(100deg, var(--ice-100), var(--ice-300) 40%, var(--blue-400) 75%, var(--blue-600));
+  --glow-blue: 0 0 18px rgba(47,123,246,0.55);
+  --glow-gold: 0 0 18px rgba(255,181,36,0.5);
+
+  --shadow-1: 0 6px 18px rgba(0,0,0,0.35);
+  --shadow-2: 0 16px 40px rgba(0,0,0,0.5);
+  --shadow-3: 0 30px 70px rgba(0,0,0,0.6);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+
+  --whatsapp-green: #25D366;
+}

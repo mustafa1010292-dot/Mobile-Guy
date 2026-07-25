@@ -1,0 +1,106 @@
+/* =========================================================
+   ANIMATION.CSS — 3D & motion system for MobileFix Pro
+   ========================================================= */
+
+@keyframes gearSpin{ from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes gearSpinRev{ from{transform:rotate(360deg)} to{transform:rotate(0deg)} }
+@keyframes floatY{ 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-14px)} }
+@keyframes floatRotate{ 0%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-16px) rotate(2deg)} 100%{transform:translateY(0) rotate(-3deg)} }
+@keyframes pulseGlow{ 0%,100%{box-shadow:0 0 10px rgba(47,123,246,0.35)} 50%{box-shadow:0 0 32px rgba(47,123,246,0.75)} }
+@keyframes scanLine{ 0%{transform:translateY(-100%)} 100%{transform:translateY(100%)} }
+@keyframes shimmer{ 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(28px)} to{opacity:1; transform:translateY(0)} }
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+@keyframes popIn{ 0%{opacity:0; transform:scale(.85) translateY(10px)} 100%{opacity:1; transform:scale(1) translateY(0)} }
+@keyframes slideInLeft{ from{opacity:0; transform:translateX(-40px)} to{opacity:1; transform:translateX(0)} }
+@keyframes slideInRight{ from{opacity:0; transform:translateX(40px)} to{opacity:1; transform:translateX(0)} }
+@keyframes ticker{ 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+@keyframes ringPulse{ 0%{transform:scale(.9); opacity:.9} 100%{transform:scale(1.6); opacity:0} }
+@keyframes menuDrop{ from{opacity:0; transform:translateY(-10px) rotateX(-12deg)} to{opacity:1; transform:translateY(0) rotateX(0deg)} }
+@keyframes heroTilt{ 0%{transform:perspective(1000px) rotateY(-6deg) rotateX(2deg)} 50%{transform:perspective(1000px) rotateY(6deg) rotateX(-2deg)} 100%{transform:perspective(1000px) rotateY(-6deg) rotateX(2deg)} }
+
+.gear-spin{ animation: gearSpin 14s linear infinite; }
+.gear-spin-rev{ animation: gearSpinRev 18s linear infinite; }
+.float-y{ animation: floatY 5s ease-in-out infinite; }
+.float-rotate{ animation: floatRotate 7s ease-in-out infinite; }
+
+/* Reveal-on-scroll base state */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+.reveal-left{ opacity:0; transform:translateX(-40px); transition:opacity .7s ease, transform .7s ease; }
+.reveal-left.in-view{ opacity:1; transform:translateX(0); }
+.reveal-right{ opacity:0; transform:translateX(40px); transition:opacity .7s ease, transform .7s ease; }
+.reveal-right.in-view{ opacity:1; transform:translateX(0); }
+.reveal-scale{ opacity:0; transform:scale(.85); transition:opacity .6s ease, transform .6s cubic-bezier(.34,1.56,.64,1); }
+.reveal-scale.in-view{ opacity:1; transform:scale(1); }
+
+/* 3D tilt card (mouse-driven, JS sets --rx/--ry) */
+.tilt-card{
+  --rx:0deg; --ry:0deg;
+  transform-style:preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .15s ease-out, box-shadow .3s ease;
+  will-change: transform;
+}
+.tilt-card:hover{ box-shadow: var(--shadow-3), var(--glow-blue); }
+.tilt-card .tilt-inner{ transform: translateZ(30px); }
+
+/* 3D flip service cards */
+.flip-card{ perspective:1400px; height:100%; }
+.flip-card-inner{
+  position:relative; width:100%; height:100%;
+  transform-style:preserve-3d;
+  transition: transform .7s cubic-bezier(.25,.8,.25,1);
+}
+.flip-card.is-flipped .flip-card-inner{ transform: rotateY(180deg); }
+.flip-front,.flip-back{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius: var(--radius-md);
+}
+.flip-back{ transform: rotateY(180deg); }
+
+/* Button press / hover 3D */
+.btn-3d{ transition: transform .18s ease, box-shadow .18s ease; transform: translateY(0); }
+.btn-3d:hover{ transform: translateY(-4px); box-shadow: var(--shadow-2), var(--glow-blue); }
+.btn-3d:active{ transform: translateY(1px) scale(.98); }
+
+/* Nav dropdown 3D open */
+.has-dropdown .dropdown-panel{
+  transform-origin: top center;
+  animation: menuDrop .28s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Loading scan line for hero */
+.scan-overlay::after{
+  content:""; position:absolute; left:0; right:0; top:0; height:40%;
+  background:linear-gradient(180deg, rgba(90,163,255,0) 0%, rgba(90,163,255,.18) 50%, rgba(90,163,255,0) 100%);
+  animation: scanLine 5s linear infinite;
+  pointer-events:none;
+}
+
+/* Shimmer text */
+.shimmer-text{
+  background: linear-gradient(90deg, var(--ice-300) 0%, var(--blue-400) 25%, var(--ice-100) 50%, var(--blue-400) 75%, var(--ice-300) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Rings around badge icons */
+.ring-pulse{ position:relative; }
+.ring-pulse::before, .ring-pulse::after{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  border:2px solid var(--blue-400); animation: ringPulse 2.4s ease-out infinite;
+}
+.ring-pulse::after{ animation-delay:1.2s; }
+
+/* Page transition fade */
+.page-fade-in{ animation: fadeIn .5s ease; }
+
+/* Marquee ticker for trust bar */
+.marquee-track{ display:flex; width:max-content; animation: ticker 22s linear infinite; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+}
